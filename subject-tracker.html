@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Subject Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="notes-body">
+
+    <a href="index.html" class="back-btn">← Back</a>
+
+    <div class="page-header">
+        <h1 class="page-title">📘 Subject Study Tracker</h1>
+       
+    </div>
+
+    <div class="subject-container">
+
+        <!-- Add Subject Form -->
+        <div class="panel" style="max-width:600px;margin:auto;">
+            <div class="panel-header">
+                <h3>Add Subject</h3>
+            </div>
+
+            <form id="subjectForm">
+                <div class="form-group">
+                    <label>Subject Name</label>
+                    <input type="text" id="subName" required placeholder="e.g. Biology" />
+                </div>
+
+                <div class="form-group">
+                    <label>Total Chapters</label>
+                    <input type="number" id="subTotal" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Completed Chapters</label>
+                    <input type="number" id="subDone" required />
+                </div>
+
+                <button class="btn primary-btn">Add Subject</button>
+            </form>
+        </div>
+
+        <!-- Subject List -->
+        <div id="subjectList" style="max-width:700px;margin:auto;margin-top:25px;"></div>
+
+    </div>
+
+    <script src="api.js"></script>
+    <script src="subject-tracker.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Study Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="style.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="background-gradient"></div>
+
+  <!-- AUTH CONTAINER -->
+  <div id="auth-container" class="auth-container">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="logo-circle">S</div>
+        <div class="brand-text">
+          <h1>Smart Study Planner</h1>
+          <p>Plan • Focus • Achieve</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <h2>Welcome back</h2>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="Enter your mail" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter the Password" required />
+        </div>
+        <button type="submit" class="btn primary-btn">Login</button>
+        <p class="helper-text">
+          New here? <span class="link-like" data-open="register">Create an account</span>
+        </p>
+        <p id="login-error" class="error-text"></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form">
+        <h2>Create your account ✨</h2>
+        <div class="form-group">
+          <label for="register-name">Full Name</label>
+          <input type="text" id="register-name" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <input type="email" id="register-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" placeholder="Minimum 6 characters" required />
+        </div>
+        <button type="submit" class="btn primary-btn">Sign Up</button>
+        <p class="helper-text">
+          Already have an account? <span class="link-like" data-open="login">Login</span>
+        </p>
+        <p id="register-error" class="error-text"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP CONTAINER -->
+  <div id="app-container" class="app-container hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-circle small">S</div>
+        <span>Study Planner</span>
+      </div>
+
+      <!-- ⭐ UPDATED SIDEBAR WITH NEW FEATURES ⭐ -->
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard-view">📊 Dashboard</button>
+        <button class="nav-item" data-view="tasks-view">✅ Tasks</button>
+        <button class="nav-item" data-view="profile-view">👤 Profile</button>
+
+        <!-- New Added Pages -->
+        <a href="notes.html" class="nav-item">📝 Notes</a>
+        <a href="calendar.html" class="nav-item">📅 Calendar</a>
+        <a href="timer.html" class="nav-item">⏳ Study Timer</a>
+        <a href="charts.html" class="nav-item">📈 Analytics</a>
+        <a href="chatbot.html" class="nav-item">🤖 Study Assistant</a>
+        <a href="subject-tracker.html" class="nav-item">📘 Subject Tracker</a>
+      </nav>
+
+      <button id="logout-btn" class="nav-item logout-btn">🚪 Logout</button>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="greeting-text">Hi, Student</h2>
+          <p id="today-text"></p>
+        </div>
+        <div class="topbar-pill">
+          <span id="current-time"></span>
+        </div>
+      </header>
+
+      <!-- DASHBOARD VIEW -->
+      <section id="dashboard-view" class="view active">
+        <h3>Overview</h3>
+        <div class="cards">
+          <div class="card">
+            <p class="card-label">Total Tasks</p>
+            <p id="card-total-tasks" class="card-value">0</p>
+          </div>
+          <div class="card">
+            <p class="card-label">Completed</p>
+            <p id="card-completed-tasks" class="card-value">0</p>
+          </div>
+          <div class="card">
+            <p class="card-label">Pending</p>
+            <p id="card-pending-tasks" class="card-value">0</p>
+          </div>
+          <div class="card">
+            <p class="card-label">Upcoming (Next 7 days)</p>
+            <p id="card-upcoming-tasks" class="card-value">0</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Today's Tasks</h3>
+          </div>
+          <ul id="today-task-list" class="task-list empty-state">
+            <li>No tasks for today. Enjoy your free time or add a new task! 🎉</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TASKS VIEW -->
+      <section id="tasks-view" class="view">
+        <div class="tasks-header">
+          <h3>Manage Tasks</h3>
+          <p>Plan your study schedule, assignments and exam preparation.</p>
+        </div>
+
+        <div class="layout-two-column">
+          <!-- Add/Edit form -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3 id="task-form-title">Add New Task</h3>
+            </div>
+            <form id="task-form" class="task-form">
+              <input type="hidden" id="task-id" />
+              <div class="form-group">
+                <label for="task-title">Title</label>
+                <input type="text" id="task-title" placeholder="e.g. Maths chapter 5 revision" required />
+              </div>
+              <div class="form-group">
+                <label for="task-desc">Description</label>
+                <textarea
+                  id="task-desc"
+                  rows="3"
+                  placeholder="Add details like topics, page numbers or resources"
+                ></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="task-due-date">Due Date</label>
+                  <input type="date" id="task-due-date" required />
+                </div>
+                <div class="form-group">
+                  <label for="task-priority">Priority</label>
+                  <select id="task-priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn primary-btn" id="task-submit-btn">Add Task</button>
+              <button type="button" class="btn ghost-btn hidden" id="task-cancel-edit-btn">Cancel Edit</button>
+            </form>
+          </div>
+
+          <!-- Task List -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3>All Tasks</h3>
+              <div class="filters">
+                <select id="filter-status">
+                  <option value="all">All</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                </select>
+                <select id="filter-sort">
+                  <option value="dueDateAsc">Sort by Due (Asc)</option>
+                  <option value="dueDateDesc">Sort by Due (Desc)</option>
+                  <option value="priorityHigh">Priority (High first)</option>
+                </select>
+              </div>
+            </div>
+            <ul id="task-list" class="task-list empty-state">
+              <li>No tasks yet. Add your first study task! ✏️</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section id="profile-view" class="view">
+        <h3>Your Profile</h3>
+        <div class="layout-two-column">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Account Information</h3>
+            </div>
+            <div class="profile-info">
+              <p><strong>Name:</strong> <span id="profile-name"></span></p>
+              <p><strong>Email:</strong> <span id="profile-email"></span></p>
+            </div>
+
+            <form id="profile-form" class="profile-form">
+              <div class="form-group">
+                <label for="profile-name-input">Update Name</label>
+                <input type="text" id="profile-name-input" placeholder="Enter new name" />
+              </div>
+              <button type="submit" class="btn primary-btn">Save Changes</button>
+              <p id="profile-message" class="success-text"></p>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>App Info</h3>
+            </div>
+            <ul class="info-list">
+              <li>📌 Project: Smart Study Planner</li>
+              <li>💻 Frontend: HTML, CSS, JavaScript</li>
+              <li>🗄 Backend: JavaScript + MongoDB</li>
+              <li>👤 User Authentication (Login / Register)</li>
+              <li>✅ CRUD operations for tasks</li>
+              <li>📊 Dashboard with statistics</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
